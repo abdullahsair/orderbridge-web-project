@@ -1,0 +1,37 @@
+[
+  {"id":"leather1","title":"Track Pro Leather Jacket","price":129.00,"rating":4.6,"category":"Motorbike Leather Gear","stock":60,"images":["https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"leather2","title":"Racer One-Piece Suit","price":289.00,"rating":4.7,"category":"Motorbike Leather Gear","stock":25,"images":["https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"textile1","title":"All-Season Textile Jacket","price":98.00,"rating":4.4,"category":"Textile Gear","stock":80,"images":["https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"textile2","title":"Adventure Touring Pants","price":110.00,"rating":4.5,"category":"Textile Gear","stock":70,"images":["https://images.unsplash.com/photo-1473966968600-fa801b869a1a?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"street1","title":"Urban Denim Jacket","price":74.00,"rating":4.2,"category":"Street & Casual Wear","stock":120,"images":["https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"street2","title":"Classic Chino Pants","price":45.00,"rating":4.1,"category":"Street & Casual Wear","stock":140,"images":["https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"shoes1","title":"Road Rider Boots","price":89.00,"rating":4.3,"category":"Riding Shoes","stock":90,"images":["https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"shoes2","title":"Street Low Riding Shoes","price":79.00,"rating":4.0,"category":"Riding Shoes","stock":100,"images":["https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"gloves1","title":"Full Gauntlet Gloves","price":39.00,"rating":4.4,"category":"Gloves Range","stock":200,"images":["https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"gloves2","title":"Short Cuff Street Gloves","price":29.00,"rating":4.2,"category":"Gloves Range","stock":220,"images":["https://images.unsplash.com/photo-1617957743076-2f62f3aaee47?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"mx1","title":"MX Jersey Pro","price":32.00,"rating":4.1,"category":"MX Motocross","stock":180,"images":["https://images.unsplash.com/photo-1535050246207-0f162bb114d7?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"mx2","title":"MX Pants Elite","price":59.00,"rating":4.3,"category":"MX Motocross","stock":150,"images":["https://images.unsplash.com/photo-1617469165781-a9b2a1d7ef4d?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"hunt1","title":"Camo Softshell Jacket","price":92.00,"rating":4.5,"category":"Hunting Wear","stock":80,"images":["https://images.unsplash.com/photo-1520974735194-9e0ce82701a2?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"hunt2","title":"Insulated Field Pants","price":88.00,"rating":4.2,"category":"Hunting Wear","stock":90,"images":["https://images.unsplash.com/photo-1489945052260-4f21c52268b8?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"sports1","title":"Performance Tee","price":22.00,"rating":4.4,"category":"Sports Wear","stock":300,"images":["https://images.unsplash.com/photo-1520975730490-655e1a0f0cf8?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"sports2","title":"Athletic Joggers","price":34.00,"rating":4.5,"category":"Sports Wear","stock":240,"images":["https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"ski1","title":"Snow Shell Jacket","price":149.00,"rating":4.6,"category":"Ski & Snowboard Wear","stock":55,"images":["https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"ski2","title":"Insulated Snow Pants","price":129.00,"rating":4.4,"category":"Ski & Snowboard Wear","stock":60,"images":["https://images.unsplash.com/photo-1508261303786-0e1a88f2f4c1?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"tech1","title":"Waterproof Shell Parka","price":120.00,"rating":4.3,"category":"Techwear & Outer Wear","stock":90,"images":["https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"tech2","title":"Utility Cargo Jacket","price":115.00,"rating":4.2,"category":"Techwear & Outer Wear","stock":95,"images":["https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"fitness1","title":"Compression Top","price":28.00,"rating":4.2,"category":"Fitness & Gym Wear","stock":260,"images":["https://images.unsplash.com/photo-1554344058-8d2d8d4d9f2a?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"fitness2","title":"Training Shorts","price":24.00,"rating":4.1,"category":"Fitness & Gym Wear","stock":280,"images":["https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?q=80&w=900&auto=format&fit=crop"]},
+
+  {"id":"work1","title":"Industrial Work Jacket","price":69.00,"rating":4.0,"category":"Work Wear & Uniforms","stock":160,"images":["https://images.unsplash.com/photo-1520986606214-8b456906c813?q=80&w=900&auto=format&fit=crop"]},
+  {"id":"work2","title":"Utility Coverall","price":75.00,"rating":4.2,"category":"Work Wear & Uniforms","stock":140,"images":["https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=900&auto=format&fit=crop"]}
+]

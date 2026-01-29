@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart — SAIRIFY ENTERPRISES</title>
+  <meta name="description" content="Your selected items and quantities.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="container">
+        <a href="index.html" class="brand"><span class="brand-mark">SE</span><span class="brand-text">SAIRIFY ENTERPRISES</span></a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <div id="nav-menu" class="nav-menu" role="menu">
+          <ul class="nav-list">
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-secondary" href="signin.html">Sign in</a>
+            <a class="btn btn-primary" aria-current="page" href="cart.html">Cart</a>
+            <button id="themeSwitch" class="icon-btn" aria-label="Switch theme">🌓</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container section" tabindex="-1">
+    <h1>Your Cart</h1>
+
+    <section class="grid" style="grid-template-columns: 1.2fr .8fr; gap: 24px; align-items:start">
+      <div>
+        <table class="table" aria-describedby="cartSummary">
+          <thead>
+            <tr>
+              <th>Item</th><th>Size</th><th>Price</th><th>Qty</th><th>Total</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+        <p id="emptyMsg" class="mt-16" hidden>Your cart is empty.</p>
+        <a href="products.html" class="btn btn-ghost mt-16">Continue shopping</a>
+      </div>
+      <aside aria-label="Order summary" class="field" style="position:sticky; top:88px">
+        <h3>Order summary</h3>
+        <div class="field">
+          <label for="coupon">Coupon</label>
+          <input id="coupon" class="input" placeholder="Enter code">
+        </div>
+        <div class="mt-16">
+          <div id="summary" aria-live="polite"></div>
+        </div>
+        <a id="toCheckout" href="checkout.html" class="btn btn-primary mt-16">Proceed to checkout</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-bar">
+      <small>© <span id="year"></span> SAIRIFY ENTERPRISES</small>
+      <a class="btn btn-whatsapp" href="https://wa.me/1234567890" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/app.js" defer></script>
+  <script>
+    const body = document.getElementById('cartBody');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const summary = document.getElementById('summary');
+
+    function getCart(){ return JSON.parse(localStorage.getItem('cart')||'[]'); }
+    function setCart(c){ localStorage.setItem('cart', JSON.stringify(c)); }
+    function money(n){ return `$${n.toFixed(2)}`; }
+
+    function render(){
+      const cart = getCart();
+      body.innerHTML = '';
+      if (!cart.length){ emptyMsg.hidden = false; summary.innerHTML = ''; return; }
+      emptyMsg.hidden = true;
+      let subtotal = 0;
+      cart.forEach((i,idx)=>{
+        const total = i.price * i.qty; subtotal += total;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="display:flex; gap:10px; align-items:center">
+            <img src="${i.image}" alt="${i.title}" style="width:56px; height:56px; object-fit:cover; border-radius:8px">
+            <div>${i.title}</div>
+          </td>
+          <td>${i.size||'-'}</td>
+          <td>${money(i.price)}</td>
+          <td><input aria-label="Quantity" data-idx="${idx}" type="number" min="1" class="input" value="${i.qty}" style="width:80px"></td>
+          <td>${money(total)}</td>
+          <td><button class="icon-btn" aria-label="Remove" data-rm="${idx}">✕</button></td>`;
+        body.appendChild(tr);
+      });
+      const shipping = subtotal > 0 ? 8 : 0;
+      const tax = subtotal * 0.08;
+      const grand = subtotal + shipping + tax;
+      summary.innerHTML = `
+        <div>Subtotal: <strong>${money(subtotal)}</strong></div>
+        <div>Shipping: <strong>${money(shipping)}</strong></div>
+        <div>Tax (8%): <strong>${money(tax)}</strong></div>
+        <hr style="border-color: rgba(255,255,255,.08)">
+        <div>Total: <strong>${money(grand)}</strong></div>`;
+    }
+
+    document.addEventListener('input', (e)=>{
+      const qty = e.target.closest('input[type="number"][data-idx]');
+      if (!qty) return;
+      const idx = parseInt(qty.dataset.idx,10); const cart = getCart();
+      cart[idx].qty = Math.max(1, parseInt(qty.value||'1',10));
+      setCart(cart); render();
+    });
+    document.addEventListener('click', (e)=>{
+      const rm = e.target.closest('button[data-rm]');
+      if (!rm) return; const cart = getCart();
+      const idx = parseInt(rm.dataset.rm,10); cart.splice(idx,1); setCart(cart); render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

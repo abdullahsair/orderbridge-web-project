@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product — SAIRIFY ENTERPRISES</title>
+  <meta name="description" content="Product detail with gallery, variants, and bulk options.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="container">
+        <a href="index.html" class="brand"><span class="brand-mark">SE</span><span class="brand-text">SAIRIFY ENTERPRISES</span></a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <div id="nav-menu" class="nav-menu" role="menu">
+          <ul class="nav-list">
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-secondary" href="signin.html">Sign in</a>
+            <a class="btn btn-primary" href="cart.html">Cart</a>
+            <button id="themeSwitch" class="icon-btn" aria-label="Switch theme">🌓</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1" class="container section">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <a href="products.html">Products</a>
+      <span>/</span>
+      <span id="crumbTitle">Product</span>
+    </nav>
+
+    <section id="product" class="grid grid-2" aria-live="polite">
+      <div>
+        <div class="product-gallery">
+          <div class="main" style="aspect-ratio: 4/3; background: rgba(255,255,255,.04); display:grid; place-items:center; border-radius:16px; overflow:hidden">
+            <img id="mainImg" src="" alt="" style="width:100%; height:100%; object-fit:cover" />
+          </div>
+          <div class="thumbs" style="display:flex; gap:10px; margin-top:10px"></div>
+        </div>
+      </div>
+      <div>
+        <h1 id="title">Product</h1>
+        <div class="rating" id="rating"></div>
+        <div class="price" id="price"></div>
+        <p id="desc" class="mt-16">Premium apparel item suitable for bulk orders.</p>
+
+        <div class="grid grid-2 mt-16">
+          <div class="field">
+            <label for="size">Size</label>
+            <select id="size">
+              <option>S</option><option>M</option><option>L</option><option>XL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qty">Quantity</label>
+            <input id="qty" type="number" class="input" min="1" value="1">
+          </div>
+        </div>
+        <div class="mt-16">
+          <span class="badge" id="stock">In stock</span>
+        </div>
+
+        <div class="mt-16" style="display:flex; gap:10px; flex-wrap:wrap">
+          <button id="addToCart" class="btn btn-primary">Add to cart</button>
+          <a href="quotation.html" class="btn btn-secondary">Request a quote</a>
+        </div>
+
+        <div class="mt-24">
+          <h3>Bulk purchase plans</h3>
+          <ul>
+            <li>100+ units — 5% off</li>
+            <li>300+ units — 10% off</li>
+            <li>800+ units — 15% off</li>
+          </ul>
+          <a class="link" href="bulk-plans.html">See details</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-bar">
+      <small>© <span id="year"></span> SAIRIFY ENTERPRISES</small>
+      <a class="btn btn-whatsapp" href="https://wa.me/1234567890" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/app.js" defer></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    const els = { title: document.getElementById('title'), price: document.getElementById('price'), rating: document.getElementById('rating'), stock: document.getElementById('stock'), mainImg: document.getElementById('mainImg'), thumbs: document.querySelector('.thumbs'), crumbTitle: document.getElementById('crumbTitle') };
+
+    fetch('data/products.json').then(r=>r.json()).then(items => {
+      const p = items.find(x=>x.id===id) || items[0];
+      bind(p);
+    });
+
+    function bind(p){
+      els.title.textContent = p.title;
+      els.crumbTitle.textContent = p.title;
+      els.price.innerHTML = `$${p.price.toFixed(2)} ${p.oldPrice?`<span class='old'>$${p.oldPrice.toFixed(2)}</span>`:''}`;
+      els.rating.textContent = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5-Math.round(p.rating));
+      els.stock.textContent = p.stock>0 ? `In stock — ${p.stock}` : 'Out of stock';
+      els.mainImg.src = p.images[0]; els.mainImg.alt = p.title;
+      els.thumbs.innerHTML = p.images.map((src,i)=>`<button class="icon-btn" aria-label="Image ${i+1}"><img src="${src}" alt="${p.title} thumbnail ${i+1}" style="width:64px; height:64px; object-fit:cover; border-radius:8px"></button>`).join('');
+      els.thumbs.addEventListener('click', (e)=>{
+        const img = e.target.closest('img'); if (!img) return; els.mainImg.src = img.src;
+      });
+      document.getElementById('addToCart').addEventListener('click', ()=>{
+        const size = document.getElementById('size').value;
+        const qty = Math.max(1, parseInt(document.getElementById('qty').value||'1',10));
+        const item = { id: p.id, title: p.title, price: p.price, image: p.images[0], size, qty };
+        const cart = JSON.parse(localStorage.getItem('cart')||'[]');
+        const existing = cart.find(i=>i.id===item.id && i.size===item.size);
+        if (existing) existing.qty += qty; else cart.push(item);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        const t = document.getElementById('toast'); t.textContent = 'Added to cart'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2000);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  --font-alt: "Poppins", var(--font-sans);
+
+  --color-bg: #0b0d12;
+  --color-surface: #11141b;
+  --color-elev: #161a23;
+  --color-text: #e6eaf2;
+  --color-muted: #a9b0bf;
+
+  --accent: #1E88E5;
+  --accent-contrast: #ffffff;
+  --accent-warm: #FF7043;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.15);
+  --shadow-md: 0 10px 30px rgba(0,0,0,.25);
+  --shadow-lg: 0 30px 60px rgba(0,0,0,.35);
+
+  --container: 1120px;
+
+  --break-sm: 576px;
+  --break-md: 768px;
+  --break-lg: 992px;
+  --break-xl: 1200px;
+}
+
+/* Luxe glass variant tokens */
+[data-theme="luxe"] {
+  --color-bg: #0a0c10;
+  --color-surface: rgba(255,255,255,.06);
+  --color-elev: rgba(255,255,255,.10);
+  --color-text: #eef2ff;
+  --color-muted: #b6bed3;
+  --accent: #1E88E5;
+  --accent-warm: #FF7043;
+  --backdrop: blur(14px) saturate(120%);
+}

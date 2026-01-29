@@ -1,0 +1,15 @@
+/* Theme helpers: modern (flat) and luxe (glass) */
+
+html[data-theme="modern"] .card, html[data-theme="modern"] .category-card{ background: var(--color-elev) }
+
+html[data-theme="luxe"] body{ background: radial-gradient(1200px 800px at 80% -10%, rgba(30,136,229,.10), transparent), #070a0f }
+html[data-theme="luxe"] .site-header{ background: rgba(7,10,15,.6); backdrop-filter: blur(16px) saturate(120%) }
+html[data-theme="luxe"] .category-card, html[data-theme="luxe"] .product-card, html[data-theme="luxe"] .team-card{
+  background: var(--color-surface);
+  backdrop-filter: var(--backdrop);
+  border-color: rgba(255,255,255,.14)
+}
+
+/* Accent helpers */
+.text-accent{ color: var(--accent) }
+.text-warm{ color: var(--accent-warm) }

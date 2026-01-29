@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-theme="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAIRIFY ENTERPRISES — B@B Clothing Platform</title>
+  <meta name="description" content="Premium fashion B2B e-commerce by SAIRIFY ENTERPRISES. Bulk purchase, quotations, and vendor management.">
+  <meta property="og:title" content="SAIRIFY ENTERPRISES — B@B Clothing Platform">
+  <meta property="og:description" content="Premium fashion B2B e-commerce, bulk purchases, and vendor dashboards.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="container">
+        <a href="index.html" class="brand" aria-label="SAIRIFY ENTERPRISES Home">
+          <span class="brand-mark">SE</span>
+          <span class="brand-text">SAIRIFY ENTERPRISES</span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <div id="nav-menu" class="nav-menu" role="menu">
+          <ul class="nav-list">
+            <li><a href="products.html">Products</a></li>
+            <li class="has-mega">
+              <button class="mega-toggle" aria-expanded="false">Categories</button>
+              <div class="mega-menu" role="dialog" aria-label="Categories">
+                <div class="mega-grid" style="grid-template-columns: repeat(3, 1fr)">
+                  <div>
+                    <h3>Performance</h3>
+                    <a href="products.html?cat=Motorbike%20Leather%20Gear">Motorbike Leather Gear</a>
+                    <a href="products.html?cat=Textile%20Gear">Textile Gear</a>
+                    <a href="products.html?cat=MX%20Motocross">MX Motocross</a>
+                    <a href="products.html?cat=Riding%20Shoes">Riding Shoes</a>
+                  </div>
+                  <div>
+                    <h3>Apparel</h3>
+                    <a href="products.html?cat=Street%20%26%20Casual%20Wear">Street & Casual Wear</a>
+                    <a href="products.html?cat=Techwear%20%26%20Outer%20Wear">Techwear & Outer Wear</a>
+                    <a href="products.html?cat=Fitness%20%26%20Gym%20Wear">Fitness & Gym Wear</a>
+                    <a href="products.html?cat=Work%20Wear%20%26%20Uniforms">Work Wear & Uniforms</a>
+                  </div>
+                  <div>
+                    <h3>Specialty</h3>
+                    <a href="products.html?cat=Gloves%20Range">Gloves Range</a>
+                    <a href="products.html?cat=Hunting%20Wear">Hunting Wear</a>
+                    <a href="products.html?cat=Sports%20Wear">Sports Wear</a>
+                    <a href="products.html?cat=Ski%20%26%20Snowboard%20Wear">Ski & Snowboard Wear</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-secondary" href="signin.html">Sign in</a>
+            <a class="btn btn-primary" href="cart.html" aria-label="View cart">Cart</a>
+            <button id="themeSwitch" class="icon-btn" aria-label="Switch theme">🌓</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-carousel" aria-label="Hero">
+    <div class="slides">
+      <figure class="hero-slide active">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1920&auto=format&fit=crop" alt="Modern garment factory floor" loading="eager"/>
+        <figcaption class="overlay">
+          <div class="content">
+            <h1 class="fade-up">Export-Grade Apparel Manufacturing</h1>
+            <p class="fade-up delay-1">From concept to global delivery — crafted in Sialkot with precision.</p>
+            <div class="actions fade-up delay-2">
+              <a class="btn btn-primary" href="#workflow">Start Your Project</a>
+              <a class="btn btn-secondary" href="#factory-services">Explore Factory</a>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=1920&auto=format&fit=crop" alt="Tailor measuring pattern fabric" loading="lazy"/>
+        <figcaption class="overlay">
+          <div class="content">
+            <h1 class="fade-up">Private Label Clothing Production</h1>
+            <p class="fade-up delay-1">OEM manufacturing solutions for sportswear, streetwear, and activewear brands.</p>
+            <div class="actions fade-up delay-2">
+              <a class="btn btn-secondary" href="#factory-services">Explore Factory</a>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="hero-slide">
+        <img src="https://images.unsplash.com/photo-1582738412302-5c40b834f3f7?q=80&w=1920&auto=format&fit=crop" alt="Worker stitching with embroidery machine" loading="lazy"/>
+        <figcaption class="overlay">
+          <div class="content">
+            <h1 class="fade-up">Quality, Speed, and Innovation</h1>
+            <p class="fade-up delay-1">Trusted by global brands for premium finishing, sampling, and export reliability.</p>
+            <div class="actions fade-up delay-2">
+              <a class="btn btn-primary" href="#workflow">Start Your Project</a>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="nav prev" aria-label="Previous slide">‹</button>
+    <button class="nav next" aria-label="Next slide">›</button>
+    <div class="dots" role="tablist" aria-label="Hero slides"></div>
+  </section>
+
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>B@B Clothing Platform for Modern Brands</h1>
+          <p>Source premium apparel at scale. Bulk purchase, custom quotations, and vendor dashboards — all in one elegant experience.</p>
+          <div class="actions">
+            <a href="products.html" class="btn btn-primary">Explore Products</a>
+            <a href="quotation.html" class="btn btn-ghost">Request a Quote</a>
+          </div>
+          <div class="hero-badges">
+            <span class="badge">MOQ friendly</span>
+            <span class="badge">Net 30 available</span>
+            <span class="badge">Global shipping</span>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop" alt="Fashion models showcasing apparel" loading="eager"/>
+        </div>
+      </div>
+    </section>
+
+    <section id="factory-intro" class="section" aria-labelledby="factoryIntro">
+      <div class="container">
+        <div class="reveal">
+          <h2 id="factoryIntro">Trusted Apparel Manufacturing in Sialkot</h2>
+          <p>Sialkot Sample Masters is a specialized garment manufacturing & sampling facility located in Sialkot, Pakistan. We support global startup brands and private-label clothing companies with full-cycle production — from pattern development to stitching, sublimation, embroidery, branding & export packaging.<br>Our factory combines skilled workers, industry-standard machinery, and strict QC protocols to deliver premium export apparel at competitive pricing.</p>
+          <a href="#factory-services" class="btn btn-primary">Explore Factory Services</a>
+        </div>
+        <div class="grid grid-2 mt-24">
+          <div class="reveal">
+            <ul class="list-premium">
+              <li>Pattern masters & CAD grading</li>
+              <li>Rapid sample development</li>
+              <li>Streetwear, sportswear & gymwear specialists</li>
+              <li>In-house embroidery & sublimation</li>
+              <li>Packaging, branding & barcodes</li>
+              <li>DHL / FedEx / sea freight shipping support</li>
+            </ul>
+          </div>
+          <div class="reveal">
+            <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop" alt="Factory production floor placeholder">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="factory-services" class="section" aria-labelledby="servicesHead">
+      <div class="container">
+        <h2 id="servicesHead">End-to-End Garment Manufacturing Services</h2>
+        <div class="services-grid grid grid-3 mt-16">
+          <article class="service-card reveal"><div class="icon">🏷️</div><h3>Private-Label Production</h3><p>Full-cycle OEM apparel production from pattern to export.</p></article>
+          <article class="service-card reveal"><div class="icon">📐</div><h3>Pattern Making & CAD</h3><p>Expert pattern masters & digital grading.</p></article>
+          <article class="service-card reveal"><div class="icon">🧪</div><h3>Sampling Unit</h3><p>Prototype development for brands.</p></article>
+          <article class="service-card reveal"><div class="icon">🧶</div><h3>Hosiery / Knitwear</h3><p>Leggings, jerseys, rib knits, socks.</p></article>
+          <article class="service-card reveal"><div class="icon">🎨</div><h3>Sublimation Printing</h3><p>AOP sportswear / rashguards / jerseys.</p></article>
+          <article class="service-card reveal"><div class="icon">🧵</div><h3>Embroidery Unit</h3><p>Logos, badges, full-panel embroidery.</p></article>
+          <article class="service-card reveal"><div class="icon">🧿</div><h3>Branding & Packaging</h3><p>Tags, labels, custom bags & barcodes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section muted" aria-labelledby="workflowHead">
+      <div class="container">
+        <h2 id="workflowHead">Our Production Workflow</h2>
+        <ol class="steps reveal">
+          <li><span>🧩</span>Concept / Tech Pack</li>
+          <li><span>📐</span>Pattern Development</li>
+          <li><span>🧵</span>Fabric & Trims Sourcing</li>
+          <li><span>🧪</span>Sample Production</li>
+          <li><span>🧶</span>Sublimation / Embroidery / Stitching</li>
+          <li><span>✅</span>QC + Pressing + Packaging</li>
+          <li><span>🌍</span>Export & Delivery Worldwide</li>
+        </ol>
+        <div class="center mt-16"><a class="btn btn-primary" href="quotation.html">Start Your Project</a></div>
+      </div>
+    </section>
+
+    <section id="products" class="section" aria-labelledby="prodHead">
+      <div class="container">
+        <h2 id="prodHead">Products We Manufacture</h2>
+        <p>We specialize in premium sportswear, gymwear, streetwear, knitwear, and private-label apparel manufacturing.</p>
+        <div class="grid grid-4 mt-16 product-tags reveal">
+          <span class="badge">Sportswear</span>
+          <span class="badge">Gymwear</span>
+          <span class="badge">Compression</span>
+          <span class="badge">Rashguards</span>
+          <span class="badge">Hoodies</span>
+          <span class="badge">Joggers</span>
+          <span class="badge">Tracksuits</span>
+          <span class="badge">Hosiery</span>
+          <span class="badge">Polo Shirts</span>
+          <span class="badge">Cotton T-Shirts</span>
+          <span class="badge">Teamwear</span>
+          <span class="badge">Activewear</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-sialkot" class="section muted" aria-labelledby="whyHead" style="position:relative; overflow:hidden">
+      <div class="container">
+        <h2 id="whyHead">Why Sialkot?</h2>
+        <p>Sialkot is Pakistan’s global apparel manufacturing hub — known for quality craftsmanship, reliable production systems, and worldwide export history. We combine Sialkot’s manufacturing ecosystem with modern technology and quality standards to support brand owners worldwide.</p>
+      </div>
+      <div aria-hidden="true" style="position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat; filter: blur(30px) opacity(.12)"></div>
+    </section>
+
+    <section id="testimonials" class="section" aria-labelledby="trustHead">
+      <div class="container">
+        <h2 id="trustHead">Trusted by Global Clothing Brands</h2>
+        <div class="carousel reveal" role="region" aria-roledescription="carousel">
+          <div class="slides">
+            <article class="slide active"><div class="card"><img src="https://images.unsplash.com/photo-1589927986089-35812388d1ab?q=80&w=1200&auto=format&fit=crop" alt="Client testimonial screenshot (WhatsApp)"><div class="card-body"><strong>Brand Owner, UK</strong><p>“Professional team — quick samples and consistent production quality.”</p></div></div></article>
+            <article class="slide"><div class="card"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop" alt="Client with product"><div class="card-body"><strong>Startup Founder, USA</strong><p>“They handled patterns, branding and export — end-to-end.”</p></div></div></article>
+            <article class="slide"><div class="card"><img src="https://images.unsplash.com/photo-1515387784663-e2cec5f34b20?q=80&w=1200&auto=format&fit=crop" alt="Brand feedback placeholder"><div class="card-body"><strong>Brand Feedback</strong><p>“Responsive, reliable, and solid QC before shipment.”</p></div></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-categories">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-categories">Featured Categories</h2>
+          <a href="products.html" class="link">View all</a>
+        </div>
+        <div class="grid grid-3">
+          <a class="category-card" href="products.html?cat=Motorbike%20Leather%20Gear">
+            <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=800&auto=format&fit=crop" alt="Motorbike Leather Gear">
+            <div class="card-body">
+              <h3>Motorbike Leather Gear</h3>
+              <p>Jackets, suits, protection</p>
+            </div>
+          </a>
+          <a class="category-card" href="products.html?cat=Techwear%20%26%20Outer%20Wear">
+            <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=800&auto=format&fit=crop" alt="Techwear & Outer Wear">
+            <div class="card-body">
+              <h3>Techwear & Outer Wear</h3>
+              <p>Performance layers & shells</p>
+            </div>
+          </a>
+          <a class="category-card" href="products.html?cat=Fitness%20%26%20Gym%20Wear">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop" alt="Fitness & Gym Wear">
+            <div class="card-body">
+              <h3>Fitness & Gym Wear</h3>
+              <p>Tees, joggers, training</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-collection">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-collection">Featured Collection</h2>
+          <div class="filters-inline">
+            <button class="chip is-active">All</button>
+            <button class="chip">Men</button>
+            <button class="chip">Women</button>
+            <button class="chip">Kids</button>
+          </div>
+        </div>
+        <div id="featuredGrid" class="grid grid-4 product-grid" aria-live="polite"></div>
+        <div class="center mt-24">
+          <a href="products.html" class="btn btn-secondary">Browse catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted" aria-labelledby="why-us">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="why-us">Why choose us</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="feature">
+            <div class="feature-icon">💎</div>
+            <h3>Premium quality</h3>
+            <p>Factory-grade fabrics and finish, vetted by our quality team.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast turnaround</h3>
+            <p>Quick lead times and reliable logistics across regions.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">🤝</div>
+            <h3>Trusted vendors</h3>
+            <p>Curated partners with transparent pricing and MOQs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="team">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="team">Meet the team</h2>
+        </div>
+        <div class="grid grid-4 cards">
+          <article class="team-card">
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=600&auto=format&fit=crop" alt="Photo of team member">
+            <div class="card-body">
+              <h3>Arif Khan</h3>
+              <p>Founder & CEO</p>
+            </div>
+          </article>
+          <article class="team-card">
+            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=600&auto=format&fit=crop" alt="Photo of team member">
+            <div class="card-body">
+              <h3>Saira Malik</h3>
+              <p>Head of Operations</p>
+            </div>
+          </article>
+          <article class="team-card">
+            <img src="https://images.unsplash.com/photo-1542326237-94b1c5a538d8?q=80&w=600&auto=format&fit=crop" alt="Photo of team member">
+            <div class="card-body">
+              <h3>Usman Raza</h3>
+              <p>Product Lead</p>
+            </div>
+          </article>
+          <article class="team-card">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop" alt="Photo of team member">
+            <div class="card-body">
+              <h3>Alina Zaidi</h3>
+              <p>Design Director</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faqs">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faqs">FAQs</h2>
+        </div>
+        <details class="faq"><summary>Do you support custom branding?</summary><p>Yes, submit a quotation with your brand guidelines and target quantities.</p></details>
+        <details class="faq"><summary>What are typical MOQs?</summary><p>Depends on product; many start at 50-100 units. Check product detail pages.</p></details>
+        <details class="faq"><summary>Which regions do you ship to?</summary><p>Worldwide shipping with regional partners. Lead times shown at checkout.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-inline">
+          <span class="brand-mark">SE</span>
+          <span class="brand-text">SAIRIFY ENTERPRISES</span>
+        </div>
+        <p class="mt-8">Premium B@B apparel sourcing and vendor platform.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="LinkedIn">🔗</a>
+          <a href="#" aria-label="Twitter/X">✖️</a>
+        </div>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <a href="about.html">About</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h3>Platform</h3>
+        <a href="vendor-dashboard.html">Vendor Dashboard</a>
+        <a href="admin-dashboard.html">Admin Dashboard</a>
+        <a href="orders.html">Order Tracking</a>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <a href="quotation.html">Quotation Request</a>
+        <a href="bulk-plans.html">Bulk Purchase Plans</a>
+        <a href="signin.html">Sign in</a>
+      </div>
+    </div>
+    <div class="container footer-bar">
+      <small>© <span id="year"></span> SAIRIFY ENTERPRISES. All rights reserved.</small>
+      <a class="btn btn-whatsapp" href="https://wa.me/1234567890" target="_blank" rel="noopener" aria-label="WhatsApp chat">WhatsApp</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

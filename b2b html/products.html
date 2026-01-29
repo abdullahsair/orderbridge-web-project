@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-theme="modern">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products — SAIRIFY ENTERPRISES</title>
+  <meta name="description" content="Browse categories, filter, and sort premium apparel.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="container">
+        <a href="index.html" class="brand"><span class="brand-mark">SE</span><span class="brand-text">SAIRIFY ENTERPRISES</span></a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <div id="nav-menu" class="nav-menu" role="menu">
+          <ul class="nav-list">
+            <li><a aria-current="page" href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-cta">
+            <a class="btn btn-secondary" href="signin.html">Sign in</a>
+            <a class="btn btn-primary" href="cart.html">Cart</a>
+            <button id="themeSwitch" class="icon-btn" aria-label="Switch theme">🌓</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1" class="container section">
+    <nav class="breadcrumbs" aria-label="Breadcrumbs">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Products</span>
+    </nav>
+
+    <h1>Catalog</h1>
+
+    <section aria-labelledby="cat-cards" class="mt-16">
+      <div class="section-head">
+        <h2 id="cat-cards">Categories</h2>
+        <a class="link" href="#grid">Jump to products</a>
+      </div>
+      <div id="categoryCards" class="grid grid-4"></div>
+    </section>
+
+    <section class="grid" style="grid-template-columns: 280px 1fr; gap: 24px; align-items:start">
+      <aside aria-label="Filters" class="field-group" style="position:sticky; top:88px">
+        <div class="field">
+          <label for="q">Search</label>
+          <input id="q" class="input" type="search" placeholder="Search products..." />
+        </div>
+        <div class="field mt-16">
+          <label for="cat">Category</label>
+          <select id="cat">
+            <option value="">All</option>
+            <option>Motorbike Leather Gear</option>
+            <option>Textile Gear</option>
+            <option>Street & Casual Wear</option>
+            <option>Riding Shoes</option>
+            <option>Gloves Range</option>
+            <option>MX Motocross</option>
+            <option>Hunting Wear</option>
+            <option>Sports Wear</option>
+            <option>Ski & Snowboard Wear</option>
+            <option>Techwear & Outer Wear</option>
+            <option>Fitness & Gym Wear</option>
+            <option>Work Wear & Uniforms</option>
+          </select>
+        </div>
+        <div class="field mt-16">
+          <label for="price">Max Price ($)</label>
+          <input id="price" type="number" class="input" min="0" step="1" placeholder="Any" />
+        </div>
+        <div class="field mt-16">
+          <label for="rating">Min Rating</label>
+          <select id="rating">
+            <option value="0">Any</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+            <option value="4.5">4.5+</option>
+          </select>
+        </div>
+        <button id="clearFilters" class="btn btn-ghost mt-16">Clear filters</button>
+      </aside>
+
+      <section aria-live="polite">
+        <div class="section-head">
+          <div class="chips" id="appliedChips"></div>
+          <div>
+            <label class="visually-hidden" for="sort">Sort</label>
+            <select id="sort">
+              <option value="relevance">Sort: Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Rating: High to Low</option>
+            </select>
+          </div>
+        </div>
+        <div id="grid" class="grid grid-4 product-grid" aria-busy="true"></div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-bar">
+      <small>© <span id="year"></span> SAIRIFY ENTERPRISES</small>
+      <a class="btn btn-whatsapp" href="https://wa.me/1234567890" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js" defer></script>
+  <script>
+    const TOP_CATEGORIES = [
+      { name: 'Motorbike Leather Gear' },
+      { name: 'Textile Gear' },
+      { name: 'Street & Casual Wear' },
+      { name: 'Riding Shoes' },
+      { name: 'Gloves Range' },
+      { name: 'MX Motocross' },
+      { name: 'Hunting Wear' },
+      { name: 'Sports Wear' },
+      { name: 'Ski & Snowboard Wear' },
+      { name: 'Techwear & Outer Wear' },
+      { name: 'Fitness & Gym Wear' },
+      { name: 'Work Wear & Uniforms' }
+    ];
+    const CAT_IMAGES = [
+      'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=1000&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512436991652-95b2c1d8545f?q=80&w=1000&auto=format&fit=crop'
+    ];
+
+    function renderCategoryCards(){
+      const wrap = document.getElementById('categoryCards');
+      if (!wrap) return;
+      wrap.innerHTML = TOP_CATEGORIES.map((c, i) => {
+        const img = CAT_IMAGES[i % CAT_IMAGES.length];
+        return `
+          <button class="category-card" data-cat="${c.name}" style="text-align:left">
+            <img src="${img}" alt="${c.name}">
+            <div class="card-body"><h3>${c.name}</h3><p>Explore</p></div>
+          </button>`;
+      }).join('');
+      wrap.addEventListener('click', (e)=>{
+        const btn = e.target.closest('[data-cat]'); if(!btn) return;
+        state.page = 1; state.filters.cat = btn.dataset.cat; render();
+        document.getElementById('grid')?.scrollIntoView({behavior:'smooth'});
+      });
+    }
+
+    const state = { page: 1, size: 12, items: [], filters: { q:'', cat:'', price:null, rating:0 }, sort:'relevance' };
+    const grid = document.getElementById('grid');
+    const pagination = document.getElementById('pagination');
+    const chips = document.getElementById('appliedChips');
+    const els = { q: document.getElementById('q'), cat: document.getElementById('cat'), price: document.getElementById('price'), rating: document.getElementById('rating'), sort: document.getElementById('sort') };
+
+    // Prefilter via URL param ?cat=
+    const urlCat = new URLSearchParams(location.search).get('cat');
+    if (urlCat) { state.filters.cat = urlCat; }
+    Promise.all([
+      fetch('data/products.json').then(r=>r.json()),
+      fetch('data/products-extra.json').then(r=>r.json()).catch(()=>[])
+    ]).then(([base, extra])=>{
+      state.items = [...base, ...extra];
+      // If URL provided a category, reflect it in the select if present
+      if (urlCat && els.cat) {
+        const opt = Array.from(els.cat.options).find(o=>o.value===urlCat);
+        if (opt) els.cat.value = urlCat;
+      }
+      renderCategoryCards();
+      render();
+    });
+
+    Object.values(els).forEach(el => el.addEventListener('input', () => {
+      state.page = 1;
+      state.filters.q = els.q.value.trim().toLowerCase();
+      state.filters.cat = els.cat.value;
+      state.filters.price = els.price.value ? parseFloat(els.price.value) : null;
+      state.filters.rating = parseFloat(els.rating.value||0);
+      state.sort = els.sort.value;
+      render();
+    }));
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      Object.assign(state.filters, { q:'', cat:'', price:null, rating:0 });
+      els.q.value=''; els.cat.value=''; els.price.value=''; els.rating.value='0';
+      render();
+    });
+
+    function applyFilters(items){
+      return items.filter(p => {
+        if (state.filters.q && !p.title.toLowerCase().includes(state.filters.q)) return false;
+        if (state.filters.cat && p.category !== state.filters.cat) return false;
+        if (state.filters.price !== null && p.price > state.filters.price) return false;
+        if (state.filters.rating && p.rating < state.filters.rating) return false;
+        return true;
+      });
+    }
+    function applySort(items){
+      const s = state.sort;
+      if (s === 'price-asc') return items.slice().sort((a,b)=>a.price-b.price);
+      if (s === 'price-desc') return items.slice().sort((a,b)=>b.price-a.price);
+      if (s === 'rating-desc') return items.slice().sort((a,b)=>b.rating-a.rating);
+      return items;
+    }
+    function renderChips(){
+      const arr = [];
+      if (state.filters.q) arr.push(`<span class='chip'>Search: ${state.filters.q}</span>`);
+      if (state.filters.cat) arr.push(`<span class='chip'>${state.filters.cat}</span>`);
+      if (state.filters.price!==null) arr.push(`<span class='chip'>≤ $${state.filters.price}</span>`);
+      if (state.filters.rating) arr.push(`<span class='chip'>${state.filters.rating}★+</span>`);
+      chips.innerHTML = arr.join('');
+    }
+    function paginate(items){
+      const start = (state.page-1)*state.size;
+      return items.slice(start, start+state.size);
+    }
+    function renderPagination(total){
+      const pages = Math.max(1, Math.ceil(total/state.size));
+      pagination.innerHTML = '';
+      for (let i=1;i<=pages;i++){
+        const a = document.createElement('button');
+        a.className = 'page'+(i===state.page?' is-active':'');
+        a.textContent = i; a.addEventListener('click', ()=>{ state.page=i; render(); });
+        pagination.appendChild(a);
+      }
+    }
+    function toCard(p){
+      return `<a class="product-card" href="product.html?id=${encodeURIComponent(p.id)}">
+        <div class="image"><img src="${p.images[0]}" alt="${p.title}" loading="lazy"></div>
+        <div class="body">
+          <div class="title">${p.title}</div>
+          <div class="rating">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))}</div>
+          <div class="price">$${p.price.toFixed(2)} ${p.oldPrice ? `<span class='old'>$${p.oldPrice.toFixed(2)}</span>`:''}</div>
+        </div>
+      </a>`
+    }
+    function render(){
+      const filtered = applyFilters(state.items);
+      const sorted = applySort(filtered);
+      const pageItems = paginate(sorted);
+      grid.setAttribute('aria-busy','true');
+      grid.innerHTML = pageItems.map(toCard).join('');
+      grid.removeAttribute('aria-busy');
+      renderPagination(filtered.length);
+      renderChips();
+    }
+  </script>
+</body>
+</html>

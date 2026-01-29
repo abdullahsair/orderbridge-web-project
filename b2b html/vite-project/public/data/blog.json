@@ -1,0 +1,20 @@
+[
+  {
+    "id": "b1",
+    "title": "2025 Fashion Sourcing Trends",
+    "excerpt": "Sustainable materials and faster cycles define the year.",
+    "author": "Editorial Team",
+    "date": "2025-09-22",
+    "image": "https://images.unsplash.com/photo-1515387784663-e2cec5f34b20?q=80&w=1000&auto=format&fit=crop",
+    "content": "<p>From recycled fibers to nearshoring, brands are optimizing their supply chains. Here are the highlights...</p>"
+  },
+  {
+    "id": "b2",
+    "title": "Building a Luxe Capsule Collection",
+    "excerpt": "Key steps to craft a premium feel.",
+    "author": "Saira Malik",
+    "date": "2025-10-05",
+    "image": "https://images.unsplash.com/photo-1519677100203-a0e668c92439?q=80&w=1000&auto=format&fit=crop",
+    "content": "<p>Fabric selection, precise fits, and immaculate finishing define the luxe look...</p>"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ORD-1042",
+    "date": "2025-10-15",
+    "status": "Shipped",
+    "total": 286.50,
+    "items": [
+      { "title": "Classic Oxford Shirt", "qty": 5, "price": 24.99 },
+      { "title": "Leather Belt", "qty": 3, "price": 14.50 }
+    ]
+  },
+  {
+    "id": "ORD-1043",
+    "date": "2025-10-20",
+    "status": "Out for delivery",
+    "total": 412.00,
+    "items": [
+      { "title": "Silk Midi Dress", "qty": 4, "price": 52.00 },
+      { "title": "Athleisure Joggers", "qty": 6, "price": 22.00 }
+    ]
+  }
+]

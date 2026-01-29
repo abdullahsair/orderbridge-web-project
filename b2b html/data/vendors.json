@@ -1,0 +1,5 @@
+[
+  { "id": "v1", "name": "Alpha Apparel Co.", "products": 124, "rating": 4.6 },
+  { "id": "v2", "name": "Luxe Looms", "products": 78, "rating": 4.4 },
+  { "id": "v3", "name": "Urban Stitchers", "products": 95, "rating": 4.3 }
+]

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="modern">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vendor Dashboard — SAIRIFY</title>
+    <meta name="description" content="Vendor product management and sales overview.">
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body><a class="skip-link" href="#main">Skip</a>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="container"><a href="index.html" class="brand"><span class="brand-mark">SE</span><span
+                        class="brand-text">SAIRIFY ENTERPRISES</span></a><button class="nav-toggle"
+                    aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span class="bar"></span><span
+                        class="bar"></span><span class="bar"></span></button>
+                <div id="nav-menu" class="nav-menu">
+                    <ul class="nav-list">
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="nav-cta"><a class="btn btn-secondary" href="signin.html">Sign in</a><a
+                            class="btn btn-primary" href="cart.html">Cart</a><button id="themeSwitch" class="icon-btn"
+                            aria-label="Switch theme">🌓</button></div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="container section" tabindex="-1">
+        <h1>Vendor Dashboard</h1>
+        <div class="grid grid-3 mt-16">
+            <div class="feature">
+                <div class="hint">Sales (30d)</div>
+                <div style="font-size:28px;font-weight:700">$12,430</div>
+            </div>
+            <div class="feature">
+                <div class="hint">Orders</div>
+                <div style="font-size:28px;font-weight:700">186</div>
+            </div>
+            <div class="feature">
+                <div class="hint">Top Product</div>
+                <div style="font-size:18px;font-weight:600">Classic Oxford Shirt</div>
+            </div>
+        </div>
+        <div class="chart mt-16" aria-hidden="true"></div>
+        <h2 class="mt-24">Products</h2>
+        <div class="table-actions mt-8"><button class="btn btn-secondary" id="add">Add product</button></div>
+        <table class="table mt-8" id="prodTable">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div class="flex justify-between items-center mt-24">
+            <h2>All Orders</h2>
+            <div class="pagination-controls">
+                <button id="prevPage" class="btn btn-ghost" disabled>Previous</button>
+                <span id="pageInfo" class="mx-4">Page 1</span>
+                <button id="nextPage" class="btn btn-ghost">Next</button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table mt-8" id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <h2 class="mt-24">Items Sold</h2>
+        <div class="table-responsive">
+            <table class="table mt-8" id="itemsSoldTable">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity Sold</th>
+                        <th>Total Revenue</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-bar"><small> <span id="year"></span> SAIRIFY ENTERPRISES</small><a
+                class="btn btn-whatsapp" href="https://wa.me/1234567890" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="dialog">
+            <h3 id="mTitle">Add product</h3>
+            <div class="grid grid-2">
+                <div class="field"><label>Title</label><input id="mTitleInput" class="input"></div>
+                <div class="field"><label>Price</label><input id="mPrice" class="input" type="number" step="0.01"></div>
+            </div>
+            <div class="field mt-16"><label>Stock</label><input id="mStock" class="input" type="number"></div>
+            <div class="mt-16" style="text-align:right"><button id="mCancel"
+                    class="btn btn-ghost">Cancel</button><button id="mSave" class="btn btn-primary">Save</button></div>
+        </div>
+    </div>
+    <script src="js/orders.js"></script>
+    <script src="js/app.js" defer></script>
+    <script>let items = [];
+        let orders = [];
+        let itemsSold = new Map();
+        let currentPage = 1;
+        const itemsPerPage = 10;
+
+        // Load products and orders
+        Promise.all([
+            fetch('data/products.json').then(r => r.json()),
+            window.OrdersUtil.getAllOrders()
+        ]).then(([productList, orderList]) => {
+            items = productList.slice(0, 6).map(p => ({
+                title: p.title,
+                price: p.price,
+                stock: p.stock
+            }));
+
+            orders = orderList;
+
+            // Calculate items sold
+            orderList.forEach(order => {
+                order.items.forEach(item => {
+                    const current = itemsSold.get(item.title) || { quantity: 0, revenue: 0 };
+                    itemsSold.set(item.title, {
+                        quantity: current.quantity + item.qty,
+                        revenue: current.revenue + (item.qty * (item.price || 0))
+                    });
+                });
+            });
+
+            renderAll();
+        });
+
+        function renderAll() {
+            renderProducts();
+            renderOrders();
+            renderItemsSold();
+        }
+
+        function renderProducts() {
+            const tb = document.querySelector('#prodTable tbody');
+            if (!tb) return;
+
+            tb.innerHTML = '';
+            items.forEach((p, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                  <td>${p.title}</td>
+                  <td>$${p.price.toFixed(2)}</td>
+                  <td>${p.stock}</td>
+                  <td>
+                    <div class='table-actions'>
+                      <button class='btn btn-secondary' data-ed='${i}'>Edit</button>
+                      <button class='btn btn-ghost' data-del='${i}'>Delete</button>
+                    </div>
+                  </td>`;
+                tb.appendChild(tr);
+            });
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(orders.length / itemsPerPage);
+            document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages || 1}`;
+            document.getElementById('prevPage').disabled = currentPage === 1;
+            document.getElementById('nextPage').disabled = currentPage >= totalPages;
+        }
+
+        function renderOrders() {
+            const tbody = document.querySelector('#ordersTable tbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+            
+            if (orders.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="5" class="text-center">No orders found</td>';
+                tbody.appendChild(tr);
+                updatePagination();
+                return;
+            }
+
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const paginatedOrders = orders.slice(startIndex, startIndex + itemsPerPage);
+
+            // Render orders for current page
+            paginatedOrders.forEach(order => {
+                const tr = document.createElement('tr');
+                const itemList = order.items.map(item =>
+                    `${item.title} (${item.qty}x)`
+                ).join(', ');
+
+                tr.innerHTML = `
+                  <td>${order.id}</td>
+                  <td>${new Date(order.date).toLocaleDateString()}</td>
+                  <td><span class="status-badge">${order.status}</span></td>
+                  <td>${itemList}</td>
+                  <td>$${order.total?.toFixed(2) || '0.00'}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updatePagination();
+        }
+
+        function renderItemsSold() {
+            const tbody = document.querySelector('#itemsSoldTable tbody');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+
+            if (itemsSold.size === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td colspan="3" class="text-center">No items sold yet</td>';
+                tbody.appendChild(tr);
+                return;
+            }
+
+            // Sort by quantity sold (descending)
+            const sortedItems = Array.from(itemsSold.entries())
+                .sort((a, b) => b[1].quantity - a[1].quantity);
+
+            sortedItems.forEach(([title, data]) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                  <td>${title}</td>
+                  <td>${data.quantity}</td>
+                  <td>$${data.revenue.toFixed(2)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Pagination event listeners
+        document.getElementById('prevPage').addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                renderOrders();
+            }
+        });
+
+        document.getElementById('nextPage').addEventListener('click', () => {
+            const totalPages = Math.ceil(orders.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderOrders();
+            }
+        });
+
+        document.getElementById('add').onclick = () => openModal();
+        document.addEventListener('click', (e) => {
+            const ed = e.target.closest('button[data-ed]');
+            const del = e.target.closest('button[data-del]');
+            if (ed) {
+                openModal(items[ed.dataset.ed], parseInt(ed.dataset.ed, 10));
+            }
+            if (del) {
+                items.splice(parseInt(del.dataset.del, 10), 1);
+                render();
+            }
+        });
+
+        function openModal(p = {}, idx = null) {
+            const m = document.getElementById('modal');
+            m.classList.add('open');
+            m.setAttribute('aria-hidden', 'false');
+            document.getElementById('mTitleInput').value = p.title || '';
+            document.getElementById('mPrice').value = p.price || '';
+            document.getElementById('mStock').value = p.stock || '';
+            document.getElementById('mCancel').onclick = () => {
+                m.classList.remove('open');
+                m.setAttribute('aria-hidden', 'true');
+            };
+            document.getElementById('mSave').onclick = () => {
+                const np = {
+                    title: document.getElementById('mTitleInput').value,
+                    price: parseFloat(document.getElementById('mPrice').value || '0'),
+                    stock: parseInt(document.getElementById('mStock').value || '0', 10)
+                };
+                if (idx === null) items.push(np);
+                else items[idx] = np;
+                render();
+                m.classList.remove('open');
+                m.setAttribute('aria-hidden', 'true');
+            };
+        }</script>
+</body>
+
+</html>

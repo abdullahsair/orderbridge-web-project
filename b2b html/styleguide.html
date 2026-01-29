@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="modern">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Guide — SAIRIFY</title>
+  <meta name="description" content="Design tokens, typography, and components.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body><a class="skip-link" href="#main">Skip</a>
+  <header class="site-header">
+    <nav class="navbar">
+      <div class="container"><a href="index.html" class="brand"><span class="brand-mark">SE</span><span
+            class="brand-text">SAIRIFY ENTERPRISES</span></a><button class="nav-toggle" aria-expanded="false"
+          aria-controls="nav-menu" aria-label="Open menu"><span class="bar"></span><span class="bar"></span><span
+            class="bar"></span></button>
+        <div id="nav-menu" class="nav-menu">
+          <ul class="nav-list">
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-cta"><a class="btn btn-secondary" href="signin.html">Sign in</a><a class="btn btn-primary"
+              href="cart.html">Cart</a><button id="themeSwitch" class="icon-btn" aria-label="Switch theme">🌓</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="container section" tabindex="-1">
+    <h1>Style Guide</h1>
+    <section class="mt-16">
+      <h2>Typography</h2>
+      <p>Font: Inter / Poppins</p>
+      <h1>H1 Heading</h1>
+      <h2>H2 Heading</h2>
+      <h3>H3 Heading</h3>
+      <p>Body text example for readability testing.</p>
+    </section>
+    <section class="mt-16">
+      <h2>Colors</h2>
+      <div class="grid grid-4">
+        <div class="feature">
+          <div class="badge" style="background:var(--accent);color:#000">Accent</div>
+        </div>
+        <div class="feature">
+          <div class="badge" style="background:var(--accent-warm);color:#000">Warm</div>
+        </div>
+        <div class="feature">
+          <div class="badge" style="background:var(--color-elev)">Surface</div>
+        </div>
+        <div class="feature">
+          <div class="badge" style="background:var(--color-bg)">Background</div>
+        </div>
+      </div>
+    </section>
+    <section class="mt-16">
+      <h2>Buttons</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap"><button class="btn btn-primary">Primary</button><button
+          class="btn btn-secondary">Secondary</button><button class="btn btn-ghost">Ghost</button><button
+          class="btn btn-whatsapp">WhatsApp</button></div>
+    </section>
+    <section class="mt-16">
+      <h2>Cards</h2>
+      <div class="grid grid-3">
+        <article class="category-card"><img
+            src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop"
+            alt="Example">
+          <div class="card-body">
+            <h3>Category Card</h3>
+            <p>Supporting text</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="image card-skeleton"></div>
+          <div class="body">
+            <div class="title">Product card</div>
+            <div class="price">$24.00 <span class="old">$30.00</span></div><button
+              class="btn btn-secondary quick-add">Add</button>
+          </div>
+        </article>
+        <article class="team-card"><img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop" alt="Team">
+          <div class="card-body">
+            <h3>Team card</h3>
+            <p>Role</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bar"><small>© <span id="year"></span> SAIRIFY ENTERPRISES</small><a
+        class="btn btn-whatsapp" href="https://wa.me/1234567890" target="_blank" rel="noopener">WhatsApp</a></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
